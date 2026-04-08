@@ -10,7 +10,7 @@ export class OllamaError extends Error {
 export function getConfig() {
   const config = {
     baseUrl: process.env.OLLAMA_BASE_URL || 'http://localhost:11434',
-    model: process.env.OLLAMA_MODEL || 'dolphin-llama3.1:8b',
+    model: process.env.OLLAMA_MODEL || 'dolphin3:8b',
   };
   console.log('[OLLAMA CONFIG]', {
     baseUrl: config.baseUrl,
@@ -121,7 +121,7 @@ export async function* streamChat(systemPrompt: string, userMessages: ChatMessag
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(60000),
+      signal: AbortSignal.timeout(300000),
     });
 
     const duration = Date.now() - startTime;

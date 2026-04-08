@@ -9,7 +9,7 @@ services:
       - ~/.zsh_history:/root/.zsh_history:ro
     environment:
       - OLLAMA_BASE_URL=http://ollama:11434
-      - OLLAMA_MODEL=${OLLAMA_MODEL:-dolphin-llama3.1:8b}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-dolphin3:8b}
       - NEXTAUTH_URL=${NEXTAUTH_URL:-http://localhost:3000}
       - NEXTAUTH_SECRET=${NEXTAUTH_SECRET:-some-placeholder-secret}
       - AUTH_USER_EMAIL=${AUTH_USER_EMAIL:-admin@cybershield.ai}
@@ -31,21 +31,11 @@ services:
 
   ollama:
     image: ollama/ollama:latest
-    ports:
-      - "11434:11434"
     volumes:
       - ollama_data:/root/.ollama
     networks:
       - ai-network
-    # CPU mode by default for broad compatibility.
-    # If you have NVIDIA runtime configured, uncomment GPU reservation below.
-    # deploy:
-    #   resources:
-    #     reservations:
-    #       devices:
-    #         - driver: nvidia
-    #           count: all
-    #           capabilities: [gpu]
+   
     restart: always
 
   ollama-init:
@@ -54,7 +44,7 @@ services:
       - ollama
     networks:
       - ai-network
-    entrypoint: [ "sh", "-c", "sleep 10 && curl -X POST http://ollama:11434/api/pull -d '{\"name\": \"${OLLAMA_MODEL:-dolphin-llama3.1:8b}\"}'" ]
+    entrypoint: ["sh", "-c", "sleep 10 && curl -X POST http://ollama:11434/api/pull -d '{\"name\": \"${OLLAMA_MODEL:-dolphin3:8b}\"}'"]
 
 networks:
   ai-network:

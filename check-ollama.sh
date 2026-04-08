@@ -13,7 +13,7 @@ if [ -f .env.local ]; then
 fi
 
 OLLAMA_URL="${OLLAMA_BASE_URL:-http://localhost:11434}"
-OLLAMA_MODEL="${OLLAMA_MODEL:-dolphin-llama3.1:8b}"
+OLLAMA_MODEL="${OLLAMA_MODEL:-dolphin3:8b}"
 
 echo "📋 Configuration:"
 echo "   URL  : $OLLAMA_URL"
