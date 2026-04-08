@@ -34,11 +34,13 @@ fi
 
 # 3. Install Dependencies
 echo -e "${YELLOW}Installing dependencies (using pnpm)...${NC}"
-if ! command -v pnpm &> /dev/null; then
-    echo -e "${YELLOW}pnpm not found. Installing it globally...${NC}"
-    npm install -g pnpm
+if ! command -v corepack &> /dev/null; then
+    echo -e "${RED}Error: corepack is not available in this Node.js installation.${NC}"
+    echo "Install Node.js with Corepack support or install pnpm manually."
+    exit 1
 fi
-pnpm install
+corepack prepare pnpm@10.18.3 --activate
+corepack pnpm install
 
 # 4. Initialize Database
 echo -e "${YELLOW}Initializing Local Database (Prisma)...${NC}"
@@ -56,5 +58,5 @@ fi
 echo -e "${CYAN}==================================================${NC}"
 echo -e "${GREEN}🎉 SETUP COMPLETE!${NC}"
 echo -e "To start your AI Core, run:"
-echo -e "${CYAN}   pnpm run dev ${NC}"
+echo -e "${CYAN}   corepack pnpm run dev ${NC}"
 echo -e "${CYAN}==================================================${NC}"

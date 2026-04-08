@@ -31,8 +31,8 @@ chmod +x cybercore.sh
 
 This master script automatically:
 1.  **Initializes Environment:** Creates `.env` and generates secure secrets.
-2.  **Orchestrates Containers:** Launches Web App + Ollama via Docker Compose.
-3.  **GPU Acceleration:** Configures NVIDIA support for local model inference.
+2.  **Self-Heals Docker:** Installs Docker + Compose plugin if missing, starts daemon, and handles sudo fallback if your session has stale group permissions.
+3.  **Orchestrates Containers:** Launches Web App + Ollama via Docker Compose and waits for Ollama API readiness.
 4.  **Auto-Provisioning:** Pulls the required AI model (`dolphin-llama3.1:8b`) automatically.
 
 ## 📋 Manual Installation (using pnpm)
@@ -44,7 +44,7 @@ This master script automatically:
    ```
 2. **Install dependencies:**
    ```bash
-   pnpm install
+   corepack pnpm install
    ```
 3. **Initialize Database:**
    ```bash
@@ -55,7 +55,7 @@ This master script automatically:
 
 5. **Start the Core:**
    ```bash
-   pnpm run dev
+   corepack pnpm run dev
    ```
 
 ## 🐳 Docker Deployment
@@ -63,7 +63,7 @@ This master script automatically:
 To run in a self-contained environment while maintaining terminal awareness:
 
 ```bash
-docker-compose up --build
+docker compose up --build
 ```
 *Note: Ensure your `~/.zsh_history` is mapped correctly in `docker-compose.yml`.*
 
